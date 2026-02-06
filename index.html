@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Starlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <h1 class="title">Starlink</h1>
+          <p class="subtitle">Internet de alta velocidade em qualquer lugar</p>
+          <button id="connectBtn" class="btn">Conectar à rede</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-bg">
+        <img src="./011.jpeg" alt="Plano de fundo" class="overlay-image">
+      </div>
+      <canvas id="starsCanvas" class="stars-canvas"></canvas>
+      <div class="bottom-anim">
+        <img src="./018.jpeg" alt="Animação inferior" class="bottom-image">
+      </div>
+      <div class="overlay-content">
+        <div class="app-header">
+          <div class="brand">
+            <span class="dot"></span>
+            <span class="text">Starlink</span>
+          </div>
+        </div>
+        <div class="logo">STARLINK</div>
+        <div class="status" aria-live="polite">
+          <span id="statusText">Iniciando conexão</span>
+          <span class="dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="wifi-scan" aria-hidden="true">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="center"></div>
+        </div>
+        <div class="section-title">Conexão</div>
+        <div class="net-info">
+          <div class="row">
+            <div class="metric">
+              <span class="label">Rede</span>
+              <span id="netName" class="value">STARLINK ULTRA</span>
+            </div>
+            <div class="metric">
+              <span class="label">Status</span>
+              <span id="netStatus" class="value">Conectando...</span>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <div class="card-title">Download</div>
+              <div class="card-value"><span id="dlVal">0</span> Mbps</div>
+              <div class="card-bar"><div id="dlBar" class="bar-fill"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Upload</div>
+              <div class="card-value"><span id="ulVal">0</span> Mbps</div>
+              <div class="card-bar"><div id="ulBar" class="bar-fill"></div></div>
+            </div>
+            <div class="card"><div class="card-title">Ping</div><div class="card-value"><span id="pingVal">0</span> ms</div></div>
+            <div class="card"><div class="card-title">Jitter</div><div class="card-value"><span id="jitterVal">0</span> ms</div></div>
+            <div class="card"><div class="card-title">Perda</div><div class="card-value"><span id="lossVal">0</span>%</div></div>
+            <div class="card"><div class="card-title">Sinal</div><div class="card-value"><span id="signalVal">0</span> dB</div></div>
+          </div>
+          <div class="quality">
+            <span id="qualityBadge" class="badge">Qualidade: Excelente</span>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="dot small"></span><span class="text">Negociando link seguro</span></div>
+            <div class="step"><span class="dot small"></span><span class="text">Alocando banda prioritária</span></div>
+            <div class="step"><span class="dot small"></span><span class="text">Otimização de rota e latência</span></div>
+          </div>
+        </div>
+        <div class="section-title">Servidor</div>
+        <div class="server-info">
+          <div class="server-grid">
+            <div class="card">
+              <div class="card-title">Servidor</div>
+              <div class="card-value"><span id="srvHost">api.starlink.com</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">IP</div>
+              <div class="card-value"><span id="srvIP">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">ASN</div>
+              <div class="card-value"><span id="srvASN">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Gateway</div>
+              <div class="card-value"><span id="srvGW">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">TLS</div>
+              <div class="card-value"><span id="srvTLS">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">ALPN</div>
+              <div class="card-value"><span id="srvALPN">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Região</div>
+              <div class="card-value"><span id="srvRegion">-</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">POP</div>
+              <div class="card-value"><span id="srvPOP">-</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Logs</div>
+        <div class="conn-console" aria-live="polite">
+          <div class="console-header">Console de Conexão</div>
+          <div id="logList" class="log-list"></div>
+        </div>
+        <div class="progress">
+          <div id="progressBar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso da conexão">
+            <div id="barFill" class="fill"></div>
+          </div>
+        </div>
+        <div class="final-anim" aria-hidden="true">
+          <img src="./018.jpeg" alt="Imagem animada" class="final-image">
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
